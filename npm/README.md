@@ -1656,6 +1656,8 @@ const resp = await qn.webhooks.getEnabledCount();
 
 Accessed as `qn.kvstore`. Provides two primitives — **sets** (single string values under a key) and **lists** (ordered collections of strings under a key). Backed by `https://api.quicknode.com/kv/rest/v1/`.
 
+Keys and list items sent in the request path are percent-encoded, so values containing `/`, `?`, `#`, `%` or spaces are sent as-is. A key or list item of exactly `.` or `..` is rejected with a `ConfigError` before any request is made.
+
 #### Sets
 
 ##### `create_set` / `createSet`
