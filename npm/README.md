@@ -77,7 +77,7 @@ Construct the SDK once, then reach into the five sub-clients (`admin`, `streams`
 
 ```typescript
 // Node.js
-import { QuicknodeSdk } from "quicknode-sdk";
+import { QuicknodeSdk } from "@quicknode/sdk";
 
 const qn = QuicknodeSdk.fromEnv();
 const resp = await qn.admin.getEndpoints();
@@ -92,7 +92,7 @@ There are two ways to configure the SDK.
 
 ```typescript
 // Node.js
-import { QuicknodeSdk } from "quicknode-sdk";
+import { QuicknodeSdk } from "@quicknode/sdk";
 const qn = new QuicknodeSdk({ apiKey: "your-key", http: { timeoutSecs: 30 } });
 
 // apiKey is optional: the crypto-micropayment lane pays per request instead, so
@@ -1317,7 +1317,7 @@ Creates a new stream that delivers filtered data to the configured destination. 
 
 ```typescript
 // Node.js
-import { StreamDataset, StreamRegion, StreamStatus } from "quicknode-sdk";
+import { StreamDataset, StreamRegion, StreamStatus } from "@quicknode/sdk";
 
 const stream = await qn.streams.createStream({
   name: "My Stream",
@@ -1443,7 +1443,7 @@ Runs a filter function against a block so it can be validated before being attac
 
 ```typescript
 // Node.js
-import { StreamDataset } from "quicknode-sdk";
+import { StreamDataset } from "@quicknode/sdk";
 
 const resp = await qn.streams.testFilter({
   network: "ethereum-mainnet",
@@ -1543,7 +1543,7 @@ Creates a webhook from a predefined filter template.
 
 ```typescript
 // Node.js
-import { TemplateArgs } from "quicknode-sdk";
+import { TemplateArgs } from "@quicknode/sdk";
 
 const webhook = await qn.webhooks.createWebhookFromTemplate({
   name: "Wallet Webhook",
@@ -1632,7 +1632,7 @@ Activates a paused or new webhook so it resumes delivering events. `start_from` 
 
 ```typescript
 // Node.js
-import { WebhookStartFrom } from "quicknode-sdk";
+import { WebhookStartFrom } from "@quicknode/sdk";
 
 await qn.webhooks.activateWebhook("wh-1", { startFrom: WebhookStartFrom.Latest });
 ```
